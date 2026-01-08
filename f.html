@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈 Magical Creative Hub</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.5s;
+}
+h1,h2{text-align:center;margin:10px 0;}
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:16px;
+  background: linear-gradient(45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+  color:white;
+  font-weight:bold;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+.section{display:none; padding:20px;}
+.active{display:block;}
+.card{
+  border-radius:15px;
+  padding:20px;
+  margin:10px auto;
+  max-width:900px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  text-align:center;
+  background:white;
+}
+.color-box{
+  width:60px; height:60px; display:inline-block; margin:5px; border-radius:12px;
+}
+textarea,input{border-radius:12px;padding:5px;margin:5px 0;width:90%;}
+</style>
+</head>
+<body>
+
+<!-- Home -->
+<div id="home" class="section active card" style="background: linear-gradient(120deg,#ffecd2,#fcb69f);">
+  <h1>🌈 Magical Creative Hub</h1>
+  <h2>Explore Sections</h2>
+  <button onclick="showSection('mood')">Mood & Color Studio</button>
+  <button onclick="showSection('affirmation')">Affirmations & Quotes</button>
+  <button onclick="showSection('story')">Interactive Story</button>
+  <button onclick="showSection('journal')">Digital Journal</button>
+  <button onclick="showSection('vision')">Vision Board</button>
+  <button onclick="showSection('quiz')">Personality & Dream</button>
+  <button onclick="showSection('calendar')">Calendar</button>
+  <button onclick="showSection('music')">Quote + Music</button>
+  <button onclick="showSection('calculator')">Calculator</button>
+  <button onclick="showSection('timer')">Timer</button>
+</div>
+
+<!-- Mood -->
+<div id="mood" class="section card" style="background: linear-gradient(120deg,#FFD700,#FFB6C1);">
+  <h2>Mood & Color Studio</h2>
+  <p>Select a mood:</p>
+  <button onclick="setMood('happy')">😊 Happy</button>
+  <button onclick="setMood('calm')">😌 Calm</button>
+  <button onclick="setMood('creative')">🎨 Creative</button>
+  <div id="colors"></div>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Affirmation -->
+<div id="affirmation" class="section card" style="background: linear-gradient(120deg,#FFB6C1,#FF69B4);">
+  <h2>Affirmations & Quotes</h2>
+  <p id="affirmationText">Click Inspire Me!</p>
+  <button onclick="newAffirmation()">✨ Inspire Me</button>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Story -->
+<div id="story" class="section card" style="background: linear-gradient(120deg,#87CEFA,#B0E0E6);">
+  <h2>Interactive Story</h2>
+  <p id="storyText">Once upon a time...</p>
+  <button onclick="chooseStory('option1')">Option 1</button>
+  <button onclick="chooseStory('option2')">Option 2</button>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Journal -->
+<div id="journal" class="section card" style="background: linear-gradient(120deg,#E0F7FA,#B2EBF2);">
+  <h2>Digital Journal</h2>
+  <textarea id="journalEntry" placeholder="Write your entry..." rows="4"></textarea><br>
+  <button onclick="saveJournal()">💾 Save Entry</button>
+  <div id="journalDisplay"></div>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Vision Board -->
+<div id="vision" class="section card" style="background: linear-gradient(120deg,#BA55D3,#FF7F50);">
+  <h2>Vision Board</h2>
+  <input type="text" id="visionInput" placeholder="Add a goal or idea">
+  <button onclick="addVision()">➕ Add</button>
+  <div id="visionBoard" style="min-height:150px;"></div>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Quiz -->
+<div id="quiz" class="section card" style="background: linear-gradient(120deg,#C1F0C1,#DCE775);">
+  <h2>Personality & Dream</h2>
+  <button onclick="personalityQuiz()">🧩 Take Quiz</button>
+  <p id="quizResult"></p>
+  <input type="text" id="dreamInput" placeholder="Describe your dream 🌙">
+  <button onclick="interpretDream()">🔮 Interpret Dream</button>
+  <p id="dreamResult"></p>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Calendar -->
+<div id="calendar" class="section card" style="background: linear-gradient(120deg,#D0E6FF,#90CAF9);">
+  <h2>Calendar</h2>
+  <table id="calendarTable" style="width:90%;margin:auto;border-collapse:collapse;"></table>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Music -->
+<div id="music" class="section card" style="background: linear-gradient(120deg,#FFECB3,#FFD54F);">
+  <h2>Quote + Music</h2>
+  <p id="musicQuote">Click Play for a quote!</p>
+  <button onclick="playQuoteMusic()">🎶 Play Quote + Music</button>
+  <audio id="bgMusic" controls></audio>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Calculator -->
+<div id="calculator" class="section card" style="background: linear-gradient(120deg,#FCE4EC,#F8BBD0);">
+  <h2>Calculator</h2>
+  <input type="text" id="calcDisplay" readonly style="width:90%;font-size:20px;padding:5px;text-align:right;"><br>
+  <div>
+    <button onclick="calcPress('7')">7</button>
+    <button onclick="calcPress('8')">8</button>
+    <button onclick="calcPress('9')">9</button>
+    <button onclick="calcPress('/')">÷</button><br>
+    <button onclick="calcPress('4')">4</button>
+    <button onclick="calcPress('5')">5</button>
+    <button onclick="calcPress('6')">6</button>
+    <button onclick="calcPress('*')">×</button><br>
+    <button onclick="calcPress('1')">1</button>
+    <button onclick="calcPress('2')">2</button>
+    <button onclick="calcPress('3')">3</button>
+    <button onclick="calcPress('-')">−</button><br>
+    <button onclick="calcPress('0')">0</button>
+    <button onclick="calcPress('.')">.</button>
+    <button onclick="calculateResult()">=</button>
+    <button onclick="calcPress('+')">+</button>
+    <button onclick="clearCalc()">C</button>
+  </div>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<!-- Timer -->
+<div id="timer" class="section card" style="background: linear-gradient(120deg,#E8F5E9,#A5D6A7);">
+  <h2>Timer</h2>
+  <input type="number" id="timerInput" placeholder="Seconds">
+  <button onclick="startTimer()">⏱ Start</button>
+  <p id="timerDisplay">0</p>
+  <button onclick="showSection('home')">🏠 Back Home</button>
+</div>
+
+<script>
+// ---------------- Navigation ----------------
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ---------------- Mood ----------------
+const moodColors={happy:['#FFD700','#FFB6C1'],calm:['#ADD8E6','#B0E0E6'],creative:['#FF7F50','#BA55D3']};
+function setMood(m){
+  const colorsDiv=document.getElementById('colors');
+  colorsDiv.innerHTML='';
+  moodColors[m].forEach(c=>{
+    const box=document.createElement('div');
+    box.className='color-box';
+    box.style.background=c;
+    colorsDiv.appendChild(box);
+  });
+  emojiBurst('💖');
+}
+
+// ---------------- Affirmation ----------------
+const affirmations=["You are amazing! 💖","Believe in yourself! 🌟","Every day is a new chance! ☀️"];
+function newAffirmation(){
+  document.getElementById('affirmationText').innerText = affirmations[Math.floor(Math.random()*affirmations.length)];
+  emojiBurst('✨');
+}
+
+// ---------------- Story ----------------
+function chooseStory(opt){
+  document.getElementById('storyText').innerText = opt==='option1'?"You found a treasure! 🌟":"You met a mysterious stranger. 🤔";
+}
+
+// ---------------- Journal ----------------
+function saveJournal(){
+  const t = document.getElementById('journalEntry').value;
+  if(!t) return;
+  let entries = JSON.parse(localStorage.getItem('journalEntries')||'[]');
+  entries.push({text:t,date:new Date().toLocaleString()});
+  localStorage.setItem('journalEntries',JSON.stringify(entries));
+  document.getElementById('journalEntry').value='';
+  displayJournal();
+  emojiBurst('📝');
+}
+function displayJournal(){
+  const display = document.getElementById('journalDisplay');
+  display.innerHTML='';
+  const entries = JSON.parse(localStorage.getItem('journalEntries')||'[]');
+  entries.forEach(e=>{
+    const d = document.createElement('div');
+    d.style.background='#ffe4e1'; d.style.padding='5px'; d.style.margin='5px 0'; d.style.borderRadius='8px';
+    d.innerText=`${e.date}:\n${e.text}`;
+    display.appendChild(d);
+  });
+}
+displayJournal();
+
+// ---------------- Vision ----------------
+function addVision(){
+  const input=document.getElementById('visionInput');
+  if(!input.value) return;
+  const div=document.createElement('div');
+  div.innerText=input.value;
+  div.style.background='#ffd1dc'; div.style.padding='5px'; div.style.margin='5px'; div.style.borderRadius='8px'; div.style.display='inline-block';
+  document.getElementById('visionBoard').appendChild(div);
+  input.value='';
+  emojiBurst('🎯');
+}
+
+// ---------------- Quiz ----------------
+function personalityQuiz(){
+  const res=["Creative 🎨","Thoughtful 🧠","Adventurous 🗺️","Calm 😊"];
+  document.getElementById('quizResult').innerText=res[Math.floor(Math.random()*res.length)];
+  emojiBurst('💡');
+}
+function interpretDream(){
+  const dream=document.getElementById('dreamInput').value;
+  if(!dream) return;
+  const meanings=["New opportunity 🌟","Seeking guidance 🔮","Big changes 🌈","Relax & reflect 🧘‍♂️"];
+  document.getElementById('dreamResult').innerText=meanings[Math.floor(Math.random()*meanings.length)];
+  document.getElementById('dreamInput').value='';
+  emojiBurst('✨');
+}
+
+// ---------------- Calendar ----------------
+function generateCalendar(){
+  const table=document.getElementById('calendarTable'); table.innerHTML='';
+  const now=new Date(); const month=now.getMonth(); const year=now.getFullYear();
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  let firstDay=new Date(year,month,1).getDay(); let numDays=new Date(year,month+1,0).getDate();
+  let tr=document.createElement('tr'); days.forEach(d=>{let th=document.createElement('th'); th.innerText=d; tr.appendChild(th);});
+  table.appendChild(tr);
+  let trBody=document.createElement('tr');
+  for(let i=0;i<firstDay;i++) trBody.appendChild(document.createElement('td'));
+  for(let day=1;day<=numDays;day++){
+    let td=document.createElement('td'); td.innerText=day;
+    if(day===now.getDate()) td.style.background='#ffecb3';
+    trBody.appendChild(td);
+    if((day+firstDay)%7===0){ table.appendChild(trBody); trBody=document.createElement('tr'); }
+  }
+  table.appendChild(trBody);
+}
+generateCalendar();
+
+// ---------------- Music ----------------
+const musicQuotes=[{quote:"Dream big! 🌟",music:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"}];
+function playQuoteMusic(){
+  const pick=musicQuotes[Math.floor(Math.random()*musicQuotes.length)];
+  document.getElementById('musicQuote').innerText=pick.quote;
+  const audio=document.getElementById('bgMusic'); audio.src=pick.music; audio.play();
+  emojiBurst('🎵');
+}
+
+// ---------------- Calculator ----------------
+let calcValue='';
+function calcPress(v){calcValue+=v; document.getElementById('calcDisplay').value=calcValue;}
+function calculateResult(){try{document.getElementById('calcDisplay').value=eval(calcValue); calcValue=''; emojiBurst('🧮');}catch{document.getElementById('calcDisplay').value='Error'; calcValue='';}}
+function clearCalc(){calcValue=''; document.getElementById('calcDisplay').value='';}
+
+// ---------------- Timer ----------------
+let timerInterval;
+function startTimer(){
+  const sec=parseInt(document.getElementById('timerInput').value);
+  if(isNaN(sec)||sec<=0) return;
+  clearInterval(timerInterval);
+  let t=sec;
+  document.getElementById('timerDisplay').innerText=t;
+  timerInterval=setInterval(()=>{
+    t--; document.getElementById('timerDisplay').innerText=t;
+    if(t<=0){ clearInterval(timerInterval); emojiBurst('⏰'); }
+  },1000);
+}
+
+// ---------------- Emoji Burst ----------------
+function emojiBurst(emoji){
+  const colors=['#ff4d4d','#ffb84d','#ffff4d','#4dff4d','#4dffff','#4d4dff','#b84dff','#ff4dff'];
+  for(let i=0;i<15;i++){
+    const span=document.createElement('span');
+    span.innerText=emoji;
+    span.style.position='fixed'; span.style.left=Math.random()*window.innerWidth+'px';
+    span.style.top=Math.random()*window.innerHeight+'px';
+    span.style.fontSize=(15+Math.random()*25)+'px';
+    span.style.opacity=1; span.style.color=colors[Math.floor(Math.random()*colors.length)];
+    span.style.zIndex=9999;
+    document.body.appendChild(span);
+    let dx=(Math.random()-0.5)*10; let dy=-Math.random()*5-1;
+    const fall=setInterval(()=>{
+      span.style.top=(parseFloat(span.style.top)+dy)+'px';
+      span.style.left=(parseFloat(span.style.left)+dx)+'px';
+      span.style.opacity-=0.02;
+      if(span.style.opacity<=0){ clearInterval(fall); span.remove(); }
+    },20);
+  }
+}
+</script>
+
+</body>
+</html>
